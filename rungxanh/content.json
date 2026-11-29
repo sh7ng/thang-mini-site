@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "hide": [],
+  "app": {
+    "latestVersionCode": 1,
+    "apkUrl": "",
+    "notes": ""
+  },
+  "lessons": [
+    {
+      "id": "r_van_en",
+      "subject": "VIET",
+      "kind": "WORDS",
+      "title": "Vần en, ên",
+      "emoji": "🔔",
+      "ask": "có vần nào",
+      "pool": [
+        "en",
+        "ên"
+      ],
+      "words": [
+        {
+          "emoji": "💡",
+          "text": "đèn",
+          "letter": "en"
+        },
+        {
+          "emoji": "🧶",
+          "text": "len",
+          "letter": "en"
+        },
+        {
+          "emoji": "👍",
+          "text": "khen",
+          "letter": "en"
+        },
+        {
+          "emoji": "🕯️",
+          "text": "nến",
+          "letter": "ên"
+        },
+        {
+          "emoji": "🏷️",
+          "text": "tên",
+          "letter": "ên"
+        },
+        {
+          "emoji": "⬆️",
+          "text": "lên",
+          "letter": "ên"
+        }
+      ]
+    },
+    {
+      "id": "r_cau_them",
+      "subject": "VIET",
+      "kind": "ORDER",
+      "title": "Xếp câu (thêm)",
+      "emoji": "🧩",
+      "sentences": [
+        {
+          "emoji": "🍎",
+          "text": "Bé ăn táo"
+        },
+        {
+          "emoji": "🐮",
+          "text": "Bò ăn cỏ"
+        },
+        {
+          "emoji": "🦆",
+          "text": "Vịt bơi dưới ao"
+        }
+      ]
+    },
+    {
+      "id": "r_toan_thu",
+      "subject": "MATH",
+      "kind": "QUESTIONS",
+      "title": "Toán thử (từ xa)",
+      "emoji": "🧠",
+      "count": 3,
+      "questions": [
+        {
+          "prompt": "Số nào lớn nhất?",
+          "options": [
+            "3",
+            "9",
+            "6"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Hình nào là hình tròn?",
+          "options": [
+            "@square",
+            "@circle",
+            "@triangle"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Bằng mấy?",
+          "visual": "2 + 2",
+          "options": [
+            "3",
+            "4",
+            "5"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    }
+  ],
+  "shop": [
+    {
+      "id": "r_pet_penguin",
+      "emoji": "🐧",
+      "name": "Chim cánh cụt",
+      "price": 20,
+      "slot": "PET"
+    },
+    {
+      "id": "r_head_party",
+      "emoji": "🎉",
+      "name": "Tiệc vui",
+      "price": 9,
+      "slot": "HEAD"
+    }
+  ]
+}
