@@ -1,0 +1,11 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MindOutline</title><link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'><rect width='68' height='68' rx='16' fill='%232F6B5B'/><path d='M26 15H45V41C45 52 39 57 31 57S19 53 18 46' fill='none' stroke='white' stroke-width='8' stroke-linecap='round'/></svg>"></head><body>
+<form id="login" hidden><svg class="logo" viewBox="20 20 68 68"><rect x="20" y="20" width="68" height="68" rx="16" fill="#2F6B5B"/><path d="M46 35H65V61C65 72 59 77 51 77S39 73 38 66" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="35" r="7" fill="#FFD27A"/><circle cx="38" cy="66" r="6" fill="#A7F3D0"/></svg><h1>MindOutline</h1><p>Dùng cùng email với app Android để đồng bộ.</p>
+<input id="email" type="email" placeholder="Email" required><input id="pass" type="password" placeholder="Mật khẩu (≥ 6 ký tự)" required minlength="6">
+<button>Đăng nhập</button><button type="button" id="register">Tạo tài khoản</button><button type="button" id="anon">Dùng ẩn danh</button></form>
+<div id="app" hidden><aside><header><svg class="logo" viewBox="20 20 68 68"><rect x="20" y="20" width="68" height="68" rx="16" fill="#2F6B5B"/><path d="M46 35H65V61C65 72 59 77 51 77S39 73 38 66" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="35" r="7" fill="#FFD27A"/><circle cx="38" cy="66" r="6" fill="#A7F3D0"/></svg><b>MindOutline</b></header><span id="status"></span>
+<button id="new">＋ Tài liệu mới</button><input id="search" placeholder="Tìm tài liệu…"><ul id="docs"></ul><button id="account"></button></aside>
+<main><nav><input id="title" aria-label="Tiêu đề"><button id="mode" title="Alt+M"></button><button id="eye">👁 Ghi nhớ</button><button id="cards">Flashcard</button><button id="md">.md</button><button id="del">Xóa</button></nav>
+<section id="view"></section></main></div><dialog id="dlg"></dialog>
+<script type="module" src="app.js"></script></body></html>
