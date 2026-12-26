@@ -5,7 +5,7 @@
 <input id="email" type="email" placeholder="Email" required><input id="pass" type="password" placeholder="Mật khẩu (≥ 6 ký tự)" required minlength="6">
 <button>Đăng nhập</button><button type="button" id="register">Tạo tài khoản</button><button type="button" id="anon">Dùng ẩn danh</button></form>
 <div id="app" hidden><aside><header><svg class="logo" viewBox="20 20 68 68"><rect x="20" y="20" width="68" height="68" rx="16" fill="#2F6B5B"/><path d="M46 35H65V61C65 72 59 77 51 77S39 73 38 66" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="35" r="7" fill="#FFD27A"/><circle cx="38" cy="66" r="6" fill="#A7F3D0"/></svg><b>MindOutline</b></header><span id="status"></span>
-<button id="new">＋ Tài liệu mới</button><input id="search" placeholder="Tìm tài liệu…"><ul id="docs"></ul><button id="account"></button></aside>
-<main><nav><input id="title" aria-label="Tiêu đề"><button id="mode" title="Alt+M"></button><button id="eye">👁 Ghi nhớ</button><button id="cards">Flashcard</button><button id="md">.md</button><button id="del">Xóa</button></nav>
-<section id="view"></section></main></div><dialog id="dlg"></dialog>
+<button id="new">＋ Tài liệu mới</button><input id="search" placeholder="Tìm tài liệu…"><button id="grid"></button><ul id="docs"></ul><button id="account"></button></aside>
+<main><nav><input id="title" aria-label="Tiêu đề"><button id="mode" title="Alt+M"></button><select id="layout" hidden><option value="RIGHT_TREE">Tỏa phải</option><option value="BALANCED_TREE">Hai bên</option><option value="ORG_CHART">Cây dọc</option><option value="FISHBONE">Xương cá</option></select><button id="undo" title="Ctrl+Z">↶</button><button id="redo" title="Ctrl+Shift+Z">↷</button><button id="eye">👁 Ghi nhớ</button><button id="cards">Flashcard</button><button id="md">.md</button><button id="del">Xóa</button></nav>
+<section id="view"></section></main></div><dialog id="dlg"></dialog><div id="prefs"></div>
 <script type="module" src="app.js"></script></body></html>

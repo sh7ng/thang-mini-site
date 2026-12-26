@@ -8,37 +8,73 @@ export function h(tag, props = {}, ...kids) {
 export const childrenOf = (nodes, id) => nodes.filter(n => n.parentId === id).sort((a, b) => a.orderIndex - b.orderIndex);
 
 const W = 190, H = 64, GX = 60, GY = 14;
-function layout(nodes) {
-  const out = new Map();
-  // Mỗi nhánh chiếm một dải dọc riêng nên các ô không đè nhau.
+function tree(nodes, root, kidsOfRoot, org) {
+  const out = new Map(), size = org ? W : H, step = org ? H + GX : W + GX;
   function place(n, depth, top) {
-    const kids = n.isCollapsed ? [] : childrenOf(nodes, n.id);
-    let y = top;
-    for (const k of kids) y += place(k, depth + 1, y) + GY;
-    const height = Math.max(H, y - top - GY);
-    out.set(n.id, { n, depth, x: depth * (W + GX), y: top + (height - H) / 2 });
-    return height;
+    const kids = n.isCollapsed ? [] : n === root ? kidsOfRoot : childrenOf(nodes, n.id);
+    let at = top;
+    for (const k of kids) at += place(k, depth + 1, at) + GY;
+    const band = Math.max(size, at - top - GY), cross = top + (band - size) / 2;
+    out.set(n.id, { n, depth, x: org ? cross : depth * step, y: org ? depth * step : cross });
+    return band;
   }
-  const root = nodes.find(n => n.parentId === null);
-  if (root) place(root, 0, 0);
+  place(root, 0, 0);
+  return out;
+}
+function layout(nodes, type) {
+  const root = nodes.find(n => n.parentId === null), kids = childrenOf(nodes, root.id);
+  if (type !== 'BALANCED_TREE') return tree(nodes, root, kids, type === 'ORG_CHART');
+  if (type === 'FISHBONE') return fishbone(nodes, root);
+  const half = Math.ceil(kids.length / 2);
+  const right = tree(nodes, root, kids.slice(0, half)), left = tree(nodes, root, kids.slice(half));
+  const dy = right.get(root.id).y - left.get(root.id).y;
+  for (const [id, p] of left) if (id !== root.id) right.set(id, { ...p, x: -p.x, y: p.y + dy });
+  return right;
+}
+
+function fishbone(nodes, root) {
+  const out = new Map([[root.id, { n: root, depth: 0, x: 0, y: -H / 2 }]]);
+  const main = root.isCollapsed ? [] : childrenOf(nodes, root.id);
+  let x = W + 80;
+  for (let i = 0; i < main.length; i += 2) {
+    let deepest = 1;
+    main.slice(i, i + 2).forEach((branch, side) => {
+      let row = 0;
+      (function put(n, depth) {
+        const away = H + 40 + row++ * (H + GY);
+        out.set(n.id, { n, depth, x: x + (depth - 1) * 30, y: (side ? away : -away) - H / 2 });
+        deepest = Math.max(deepest, depth);
+        if (!n.isCollapsed) childrenOf(nodes, n.id).forEach(k => put(k, depth + 1));
+      })(branch, 1);
+    });
+    x += W + (deepest - 1) * 30 + 80;
+  }
   return out;
 }
 
-export function renderMindmap(box, nodes, view, { hidden, reveal, toggle, edit }) {
-  const pos = layout(nodes), NS = 'http://www.w3.org/2000/svg';
+export function renderMindmap(box, nodes, view, { hidden, reveal, toggle, edit, check, layout: type }) {
+  const pos = layout(nodes, type), NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg'), world = h('div', { className: 'world' }, svg);
   const map = h('div', { className: 'map' }, world);
   for (const p of pos.values()) {
     const par = pos.get(p.n.parentId);
     if (par) {
-      const x1 = par.x + W, y1 = par.y + H / 2, y2 = p.y + H / 2, m = (x1 + p.x) / 2;
+      const org = type === 'ORG_CHART', dir = p.x < par.x ? -1 : 1;
+      const x1 = par.x + W / 2 + (org ? 0 : dir * W / 2), y1 = par.y + (org ? H : H / 2);
+      const x2 = p.x + W / 2 - (org ? 0 : dir * W / 2), y2 = p.y + (org ? 0 : H / 2);
+      const curve = org ? `C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2}` : `C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2}`;
       const path = document.createElementNS(NS, 'path');
-      Object.entries({ d: `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${p.x} ${y2}`, fill: 'none', stroke: color(p.depth), 'stroke-width': 3, opacity: .7 })
+      Object.entries({ d: type !== 'FISHBONE' ? `M${x1} ${y1}${curve} ${x2} ${y2}`
+        : par.depth === 0 ? `M${par.x + W} ${par.y + H / 2}H${p.x - 50}L${p.x} ${p.y + H / 2}`
+        : `M${par.x + 15} ${par.y + (p.y < par.y ? 0 : H)}V${p.y + H / 2}H${p.x}`, fill: 'none', stroke: color(p.depth), 'stroke-width': 3, opacity: .7 })
         .forEach(([k, v]) => path.setAttribute(k, v));
       svg.append(path);
     }
     const hide = hidden(p.n, p.depth);
-    const el = h('div', { className: 'node' }, h('span', { textContent: hide ? '?' : p.n.content }));
+    const el = h('div', { className: 'node' }, h('span', { className: p.n.isCompleted ? 'done' : '', textContent: hide ? '?' : p.n.content }));
+    el.prepend(check(p.n));
+    const done = childrenOf(nodes, p.n.id).filter(c => c.isCompleted).length;
+    if (done) el.append(h('small', { textContent: `${done}/${childrenOf(nodes, p.n.id).length}` }));
     el.style.cssText = `left:${p.x}px;top:${p.y}px;border-color:${color(p.depth)}`;
     el.onclick = () => hide && reveal(p.n.id);
     el.ondblclick = () => !hide && edit(p.n.id);
